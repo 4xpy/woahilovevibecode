@@ -1,0 +1,20 @@
+# Render Blueprint, free plan.
+# Free plans have no persistent disk: accounts and uploads are erased on every restart or redeploy.
+# For permanent data, use a paid plan with a disk (see the README).
+services:
+  - type: web
+    name: rbxm-hub
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/me
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ADMIN_USERNAME    # the username you will register with; it becomes the admin
+        sync: false
